@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { destinations, navigation } from "@/config/navigation";
+import { destinations, navigation, navigationPreviews } from "@/config/navigation";
 import { site } from "@/config/site";
 
 export function Navbar() {
@@ -43,7 +43,7 @@ export function Navbar() {
           }}
           onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.open = false; }}>
           <summary>{item.label}<ChevronDown size={13} aria-hidden="true" /></summary>
-          <div className="dropdown-panel">{item.children.map(child => <SiteLink key={child.label} href={child.href} aria-current={pathname === child.href ? "page" : undefined} onClick={closeMenu}><span className="nav-preview-title">{child.label}</span>{child.description && <span className="nav-preview-description">{child.description}</span>}</SiteLink>)}</div>
+          <div className="dropdown-panel">{item.children.map(child => <SiteLink key={child.label} href={child.href} aria-current={pathname === child.href ? "page" : undefined} onClick={closeMenu}>{navigationPreviews[child.href] && <span className="nav-preview-image"><Image src={navigationPreviews[child.href].src} alt="" fill sizes="(max-width: 600px) 80vw, 240px" style={{ objectFit: navigationPreviews[child.href].contain ? "contain" : "cover" }} /></span>}<span className="nav-preview-title">{child.label}</span></SiteLink>)}</div>
         </details> : <SiteLink key={item.label} href={item.href} onClick={closeMenu} aria-current={current(item.href)}>{item.label}</SiteLink>)}
         <SiteLink className="nav-contact" aria-current={current(destinations.contact)} href={destinations.contact} onClick={closeMenu}>Contact us <ArrowUpRight size={14} aria-hidden="true" /></SiteLink>
       </nav>

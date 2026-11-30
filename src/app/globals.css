@@ -313,3 +313,41 @@ html { scroll-padding-top: 160px; }
 .program-carousel-arrow:disabled { opacity: .35; cursor: default; }
 @media (max-width: 600px) { .program-carousel-track { padding-inline: 10%; gap: 12px; } .program-carousel-arrow { width: 44px; height: 48px; } .program-carousel-arrow.previous { left: 0; } .program-carousel-arrow.next { right: 0; } }
 @media (prefers-reduced-motion: reduce) { .program-carousel-slide { transform: none; transition: none; } }
+
+/* Consistent image tiles, centered within full-width navigation previews. */
+.nav-preview-image { position: relative; display: block; height: 150px; width: 100%; overflow: hidden; background: var(--cream); border-radius: 5px; margin-bottom: 12px; }
+.nav-preview-image img { transition: transform 220ms ease; }
+.dropdown-panel .nav-preview-title { font-size: 17px; line-height: 1.45; }
+.dropdown-panel > a { box-sizing: border-box; width: 225px; max-width: 100%; min-width: 0; padding: 10px; background: #fff; border: 1px solid #eadfd6; border-radius: 5px; transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+@media (min-width: 1151px) {
+  .nav-dropdown .dropdown-panel, .nav-dropdown:first-of-type .dropdown-panel { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; width: 100%; gap: 16px; padding: 22px; overflow-x: hidden; overflow-y: auto; }
+  .dropdown-panel > a { flex: 0 0 225px; }
+}
+@media (max-width: 1150px) {
+  .dropdown-panel { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dropdown-panel > a:hover { transform: translateY(-4px); box-shadow: 0 8px 18px #211e1c1a; border-color: var(--crimson); }
+  .dropdown-panel > a:hover .nav-preview-image img { transform: scale(1.045); }
+}
+.dropdown-panel > a:focus-visible { box-shadow: 0 8px 18px #211e1c1a; border-color: var(--crimson); }
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-panel > a:hover, .dropdown-panel > a:hover .nav-preview-image img { transform: none; }
+}
+
+/* Equal-width duplicate groups create a seamless, unhurried photo ticker. */
+.program-photo-ticker { overflow: hidden; margin-top: 32px; touch-action: pan-y; user-select: none; -webkit-touch-callout: none; }
+.program-ticker-track { display: flex; width: max-content; }
+.program-ticker-group { display: flex; gap: 22px; padding-right: 22px; flex-shrink: 0; }
+.program-ticker-photo { width: min(420px, 78vw); margin: 0; background: #eee7dc; border-radius: 10px; overflow: hidden; }
+.program-ticker-photo img { display: block; width: 100%; height: clamp(260px, 32vw, 350px); object-fit: contain; }
+.program-photo-ticker.is-moving .program-ticker-track { animation: program-photo-drift linear infinite; }
+.program-photo-ticker.is-held .program-ticker-track, .program-photo-ticker:focus-visible .program-ticker-track { animation-play-state: paused; }
+.program-photo-ticker:not(.is-moving) { overflow-x: auto; }
+@media (hover: hover) { .program-photo-ticker:hover .program-ticker-track { animation-play-state: paused; } }
+@keyframes program-photo-drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .program-photo-ticker.is-moving .program-ticker-track { animation: none; }
+  .program-photo-ticker { overflow-x: auto; }
+  .program-photo-ticker .ticker-copy { display: none; }
+}
