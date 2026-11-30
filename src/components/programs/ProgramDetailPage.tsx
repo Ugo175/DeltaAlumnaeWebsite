@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PageIntro } from "@/components/layout/PageIntro";
-import { ProgramCarousel } from "@/components/gallery/ProgramCarousel";
+import { ProgramPhotoTicker } from "@/components/gallery/ProgramPhotoTicker";
 import { destinations } from "@/config/navigation";
 import { programDetailLinks, type ProgramDetail } from "@/data/program-details";
 import { programPhotos } from "@/data/program-photos";
@@ -19,6 +19,6 @@ export function ProgramDetailPage({ detail, memberPage = false }: { detail: Prog
       </div>
       <aside className="detail-sidebar"><h2>Explore our programs</h2><nav aria-label="Chapter programs">{programDetailLinks.map(item => <Link key={item.href} href={item.href} aria-current={item.href === `/programs/${detail.slug}` ? "page" : undefined}>{item.title}<ArrowRight size={16} aria-hidden="true" /></Link>)}</nav></aside>
     </div>
-    {photos?.length ? <section className="container detail-archive content-section" aria-labelledby="program-photos-title"><p className="eyebrow section-kicker">From our chapter archive</p><h2 id="program-photos-title">Moments from our work together.</h2><p className="resource-note">These photographs and materials document past chapter activities.</p><ProgramCarousel key={detail.photoGroup} images={photos} /></section> : null}
+    {photos?.length ? <section className="container detail-archive content-section" aria-labelledby="program-photos-title"><p className="eyebrow section-kicker">From our chapter archive</p><h2 id="program-photos-title">Moments from our work together.</h2><p className="resource-note">These photographs and materials document past chapter activities.</p><ProgramPhotoTicker key={detail.photoGroup} images={photos} /></section> : null}
   </>;
 }

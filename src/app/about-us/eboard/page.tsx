@@ -8,6 +8,8 @@ import { boardMembers } from "@/data/eboard";
 import { VicePresidentsWelcome } from "@/components/programs/VicePresidentsWelcome";
 import { president } from "@/data/president";
 
+const leadershipPortrait = { image: "/images/eboard/dr-latina-s-johnson-leadership.png", width: 1127, height: 1395 };
+
 export const metadata: Metadata = {
   title: "Meet Our Executive Board | Monroe Alumnae Chapter",
   description: "A welcome from Dr. LaTina S. Johnson, President of Monroe Alumnae Chapter.",
@@ -19,7 +21,7 @@ export default function Eboard() {
     <section className="president-section" aria-labelledby="eboard-president-title">
       <div className="container eboard-welcome">
         <figure className="president-portrait">
-          <Image src={president.image} alt={`${president.name}, Monroe Alumnae Chapter President`} width={president.width} height={president.height} sizes="(max-width: 700px) 85vw, 320px" />
+          <Image src={leadershipPortrait.image} alt={`${president.name}, Monroe Alumnae Chapter President`} width={leadershipPortrait.width} height={leadershipPortrait.height} sizes="(max-width: 700px) 85vw, 320px" />
           <figcaption><strong>{president.name}</strong><span>Chapter President</span></figcaption>
         </figure>
         <div className="president-message">
@@ -37,7 +39,7 @@ export default function Eboard() {
       <p className="eyebrow section-kicker">Service through leadership</p>
       <h2 id="board-members-title">Our Executive Board</h2>
       <div className="eboard-grid">
-        {[{ name: president.name, role: "President", image: president.image, width: president.width, height: president.height }, ...boardMembers].map(member => <figure className="eboard-card" key={member.name}>
+        {[{ name: president.name, role: "President", image: leadershipPortrait.image, width: leadershipPortrait.width, height: leadershipPortrait.height }, ...boardMembers].map(member => <figure className="eboard-card" key={member.name}>
           <div className="eboard-photo"><Image src={member.image} alt={member.name} width={member.width} height={member.height} sizes="(max-width: 600px) 90vw, (max-width: 960px) 45vw, 30vw" /></div>
           <figcaption><h3>{member.name}</h3><p>{member.role}</p></figcaption>
         </figure>)}

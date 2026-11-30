@@ -40,3 +40,20 @@ export const chapterResources = {
   "membershipServices": "/membership/services",
   "sororsOnly": "/membership/member-resources"
 };
+
+// Chapter photos and licensed stock images provide navigation previews. Stock image credits: docs/navigation-image-credits.json.
+export const navigationPreviews: Record<string, { src: string; contain?: boolean }> = {
+  "/about-us": { src: "/images/history/past-presidents.jpg" },
+  "/about-us/eboard": { src: "/images/eboard/dr-latina-s-johnson-leadership.png", contain: true },
+  "/programs": { src: "/images/chapter-group-new.png" },
+  "/programs/economic-development": { src: "/images/navigation/economic-development.jpg" },
+  "/programs/educational-development": { src: "/images/programs/educational-02.jpg" },
+  "/programs/international-awareness": { src: "/images/navigation/african-community.jpg" },
+  "/programs/physical-mental-health": { src: "/images/navigation/health-wellness.jpg" },
+  "/programs/political-awareness": { src: "/images/programs/political-01.png", contain: true },
+  "/programs/scholarship": { src: "/images/programs/scholarship-03.jpg" },
+  "/programs#events": { src: "/images/gallery/chapter-07.png" },
+  "/membership": { src: "/images/programs/membership-services-02.jpg" },
+  "/membership/services": { src: "/images/programs/membership-services-01.jpg" },
+  "/membership/member-resources": { src: "/images/gallery/chapter-02.jpeg" },
+};
