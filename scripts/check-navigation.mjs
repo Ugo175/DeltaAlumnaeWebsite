@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 const base = new URL(process.argv[2] || "http://127.0.0.1:3000");
 const routes = [
-  "/", "/about-us", "/about-us/eboard", "/programs", "/gallery", "/membership", "/contact",
+  "/", "/about-us", "/about-us/eboard", "/about-us/spotlights", "/programs", "/gallery", "/membership", "/contact",
   "/programs/economic-development", "/programs/educational-development",
   "/programs/international-awareness", "/programs/physical-mental-health",
   "/programs/political-awareness", "/programs/arts-letters",
@@ -23,7 +23,7 @@ const aliases = {
   "/sorors-only": "/membership/member-resources",
 };
 const allowedExternalHosts = new Set([
-  "www.deltasigmatheta.org", "www.dstsouthwes.org", "www.facebook.com", "www.instagram.com",
+  "pci.jotform.com", "www.deltasigmatheta.org", "www.dstsouthwes.org", "www.facebook.com", "www.instagram.com",
 ]);
 const internalDestinations = new Set();
 for (const route of routes) {
@@ -38,7 +38,7 @@ for (const route of routes) {
     if (!href || /^(mailto:|tel:|#)/.test(href)) continue;
     const target = new URL(href.replaceAll("&amp;", "&"), base);
     if (target.origin === base.origin) {
-      assert(!/target="_blank"/.test(tag), `${route}: internal links must use the same tab`);
+      assert(target.pathname.startsWith("/images/") || !/target="_blank"/.test(tag), `${route}: internal page links must use the same tab`);
       internalDestinations.add(target.pathname);
     } else {
       assert(allowedExternalHosts.has(target.hostname), `${route}: unexpected external link ${target.hostname}`);

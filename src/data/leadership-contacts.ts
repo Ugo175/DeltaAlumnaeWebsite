@@ -1,0 +1,36 @@
+// Only role email addresses approved for public contact links. No login credentials.
+export const leadershipEmails: Record<string, string> = {
+  President: "macpres@monroealumnae1955.org",
+  "First Vice-President": "mac1stvp1955@gmail.com",
+  "Second Vice-President": "mac2ndvp1955@gmail.com",
+  Treasurer: "mactreasurer1955@gmail.com",
+  "Financial Secretary": "macfinancialsec1955@gmail.com",
+  "Internal Audit Chair": "macinternalaudit1955@gmail.com",
+};
+
+export const committeeEmails: Record<string, string> = {
+  "Fundraising": "macfundraising1955@gmail.com",
+  "Internal Audit": "macinternalaudit1955@gmail.com",
+  "Scholarship, Awards, and Local Initiatives": "macscholarship1955@gmail.com",
+  "Public Relations, Publicity, Marketing, and Outreach": "macpr1955@gmail.com",
+  "Economic Development (Financial Literacy)": "macfinancialfortitude1955@gmail.com",
+  "Economic Development (Adopt-A-Spot)": "macadoptaspot1955@gmail.com",
+  "Educational Development (Adopt-A-School)": "macadoptaaschool1955@gmail.com",
+  "Youth Initiatives": "macYI1955@gmail.com",
+  "Physical & Mental Health": "macPMH1955@gmail.com",
+  "Physical and Mental Health": "macPMH1955@gmail.com",
+  "Political Awareness & Involvement": "macsocialaction1955@gmail.com",
+  "Political Awareness and Involvement/Social Action": "macsocialaction1955@gmail.com",
+  "Arts and Letters": "macartsletters1955@gmail.com",
+  "Emergency Preparedness and Response (ERT)": "macERT1955@gmail.com",
+  "Courtesy/Hospitality": "maccourtesy1955@gmail.com",
+  "Heritage and Archives/Historian": "macHA1955@gmail.com",
+  "Policies and Procedures": "macPP1955@gmail.com",
+  "Ritual and Ceremonies": "macRCP1955@gmail.com",
+  "Membership Services": "macmembership1955@gmail.com",
+  "Delta DEARS": "macdeltadears1955@gmail.com",
+  "Protocol and Traditions": "macprotocol1955@gmail.com",
+  "Information and Communications": "macinfo1955@gmail.com",
+  "Chaplain’s Council": "macchaplains1955@gmail.com",
+  "Alumnae Collegiate Exchange": "macACE1955@gmail.com",
+};

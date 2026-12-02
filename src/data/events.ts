@@ -1,0 +1,25 @@
+// Details transcribed from the chapter-supplied flyer; URL decoded from its QR code.
+export const upcomingEvents = [
+  {
+    id: "founders-day-2027",
+    title: "114th Founders Day Celebration",
+    host: "Louisiana Cluster 1 Chapters",
+    date: "2027-01-09",
+    dateLabel: "Saturday, January 9, 2027",
+    theme: "Honoring the Vision, Renewing the Promise, Empowered by Purpose",
+    rededication: "10:13 AM",
+    program: "11:13 AM",
+    speaker: "Hon. Nicole Taylor, Esq.",
+    speakerRole: "Southwest Regional Director",
+    venue: "Grambling State University — Student Success Center",
+    address: "353 Founders Avenue, Grambling, LA 71245",
+    attire: "Black",
+    pricing: "Collegiate: $50 · Alumnae: $85",
+    deadline: "2026-12-18",
+    deadlineLabel: "December 18, 2026",
+    image: "/images/events/founders-day-2027.png",
+    width: 1545,
+    height: 1999,
+    registrationUrl: "https://pci.jotform.com/form/263287489251165",
+  },
+];

@@ -26,7 +26,7 @@ export function Navbar() {
     <div className="utility-bar"><div className="container utility-inner"><span>Delta Sigma Theta Sorority, Incorporated</span><SiteLink href={destinations.membership}>Visiting sorors <ArrowUpRight size={13} aria-hidden="true" /></SiteLink></div></div>
     <div className="container nav-inner">
       <SiteLink className="brand" href="/" aria-label="Monroe Alumnae Chapter home">
-        <Image src="/images/chapter-logo-new.png" width={68} height={68} alt="" priority />
+        <span className="brand-logo"><Image src="/images/chapter-logo-new.png" width={164} height={164} alt="" priority /></span>
         <span><strong>{site.name}</strong><small>Delta Sigma Theta Sorority, Inc.</small></span>
       </SiteLink>
       <button ref={toggle} className="menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>

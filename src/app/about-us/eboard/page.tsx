@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { destinations } from "@/config/navigation";
 import { boardMembers } from "@/data/eboard";
 import { VicePresidentsWelcome } from "@/components/programs/VicePresidentsWelcome";
+import { CommitteeChairs } from "@/components/leadership/CommitteeChairs";
+import { leadershipEmails } from "@/data/leadership-contacts";
 import { president } from "@/data/president";
 
 const leadershipPortrait = { image: "/images/eboard/dr-latina-s-johnson-leadership.png", width: 1127, height: 1395 };
@@ -41,9 +43,12 @@ export default function Eboard() {
       <div className="eboard-grid">
         {[{ name: president.name, role: "President", image: leadershipPortrait.image, width: leadershipPortrait.width, height: leadershipPortrait.height }, ...boardMembers].map(member => <figure className="eboard-card" key={member.name}>
           <div className="eboard-photo"><Image src={member.image} alt={member.name} width={member.width} height={member.height} sizes="(max-width: 600px) 90vw, (max-width: 960px) 45vw, 30vw" /></div>
-          <figcaption><h3>{member.name}</h3><p>{member.role}</p></figcaption>
+          <figcaption><h3>{member.name}</h3><p>{member.role}</p>
+            {leadershipEmails[member.role] && <a className="board-email" href={`mailto:${leadershipEmails[member.role]}`} aria-label={`Email ${member.name}, ${member.role}`}><Mail size={18} aria-hidden="true" /><span>Email</span></a>}
+          </figcaption>
         </figure>)}
       </div>
     </section>
+    <CommitteeChairs />
   </div>;
 }
