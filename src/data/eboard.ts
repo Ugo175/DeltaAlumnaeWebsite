@@ -85,11 +85,11 @@ export const boardMembers = [
     "height": 1425
   },
   {
-    "name": "Courtney Jacobs",
+    "name": "Temika Cooks",
     "role": "Nominating Committee Member",
-    "image": "/images/eboard/courtney-jacobs.png",
-    "width": 1093,
-    "height": 1439
+    "image": "/images/eboard/temika-loyd-cooks.png",
+    "width": 1080,
+    "height": 1457
   },
   {
     "name": "Kema Dawson",
@@ -99,10 +99,10 @@ export const boardMembers = [
     "height": 1440
   },
   {
-    "name": "Temika Loyd-Cooks",
+    "name": "Courtney Jacobs",
     "role": "Nominating Committee Member",
-    "image": "/images/eboard/temika-loyd-cooks.png",
-    "width": 1080,
-    "height": 1457
+    "image": "/images/eboard/courtney-jacobs.png",
+    "width": 1093,
+    "height": 1439
   }
 ];

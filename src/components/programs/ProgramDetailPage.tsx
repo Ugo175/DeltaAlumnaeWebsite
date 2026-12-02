@@ -12,7 +12,7 @@ export function ProgramDetailPage({ detail, memberPage = false }: { detail: Prog
     <PageIntro eyebrow={memberPage ? "Our sisterhood" : "Monroe Alumnae programs"} title={detail.title} accent={detail.accent} description={detail.introduction} />
     <div className="container detail-layout content-section">
       <div className="detail-content">
-        <Link className="text-link" href={memberPage ? destinations.membership : destinations.programs}><ArrowLeft size={17} aria-hidden="true" />{memberPage ? "Back to membership" : "All programs & events"}</Link>
+        <Link className="text-link" href={memberPage ? destinations.membership : destinations.programs}><ArrowLeft size={17} aria-hidden="true" />{memberPage ? "Back to membership" : "All Programs & Events"}</Link>
         {detail.sections.map(section => <section className="detail-section" key={section.title}><h2>{section.title}</h2>{section.paragraphs?.map(text => <p className="page-copy" key={text}>{text}</p>)}{section.items && <ul className="detail-list">{section.items.map(item => <li key={item}>{item}</li>)}</ul>}</section>)}
         {detail.updateNote && <section className="detail-section"><h2>Program information</h2><p className="page-copy">{detail.updateNote}</p></section>}
         <div className="detail-contact"><h2>Connect with the chapter</h2><p className="page-copy">Ask about current activities, participation, or additional information.</p><Link className="button button-crimson" href={destinations.contact}>Contact Monroe Alumnae <ArrowRight size={18} aria-hidden="true" /></Link></div>
