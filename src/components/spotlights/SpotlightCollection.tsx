@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
+import { chapterToday } from "@/lib/event-visibility";
+import { featuredSpotlightIndex } from "@/lib/spotlight-rotation";
 import { spotlights } from "@/data/spotlights";
 
 // Display framing only: original artwork remains unchanged in the expanded view.
@@ -54,23 +56,38 @@ const portraitFrames: Record<string, { width: string; left: string; top: string 
   }
 };
 
-export function SpotlightCollection() {
+function subscribeToCalendar(onChange: () => void) {
+  const timer = window.setInterval(onChange, 60_000);
+  document.addEventListener("visibilitychange", onChange);
+  return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", onChange); };
+}
+
+export function SpotlightCollection({ initialToday }: { initialToday: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(0);
   const soror = spotlights[selected];
-  return <>
-    <div className="spotlight-grid">
-      {spotlights.map((person,index) => <article className="soror-profile" key={person.slug}>
-        <button className="soror-profile-button" onClick={() => { setSelected(index); dialog.current?.showModal(); }} aria-label={`Explore ${person.name}’s spotlight`} aria-haspopup="dialog">
-          <span className="soror-profile-portrait">
-            <Image src={person.recognitions[0].image} alt="" width={1080} height={1350} sizes="520px" style={portraitFrames[person.slug]} />
-          </span>
+  const today = useSyncExternalStore(subscribeToCalendar, chapterToday, () => initialToday);
+  const featuredIndex = featuredSpotlightIndex(today, spotlights.length);
+  const profile = (index: number, featured = false) => {
+    const person = spotlights[index];
+    return <article className={`soror-profile${featured ? " soror-feature" : ""}`} key={person.slug}>
+      <button className="soror-profile-button" onClick={() => { setSelected(index); dialog.current?.showModal(); }} aria-label={`Explore ${person.name}’s spotlight`} aria-haspopup="dialog">
+        <span className="soror-profile-portrait"><Image src={person.recognitions[0].image} alt="" width={1080} height={1350} sizes={featured ? "(max-width: 700px) 80vw, 340px" : "220px"} style={portraitFrames[person.slug]} /></span>
+        <span className="soror-profile-copy">
+          {featured && <span className="soror-feature-label">Featured Soror</span>}
           <span className="soror-profile-name">{person.name}</span>
           <span className="soror-profile-recognition">{person.recognitions[0].recognition}</span>
           {person.recognitions.length > 1 && <span className="soror-profile-additional">{person.recognitions.length} recognitions</span>}
           <span className="soror-profile-action">Explore spotlight</span>
-        </button>
-      </article>)}
+        </span>
+      </button>
+    </article>;
+  };
+  return <>
+    {profile(featuredIndex, true)}
+    <div className="spotlight-gallery-heading"><span aria-hidden="true" /><h3>Celebrating our Sorors</h3><span aria-hidden="true" /></div>
+    <div className="spotlight-portrait-gallery">
+      {spotlights.map((_, index) => index !== featuredIndex ? profile(index) : null)}
     </div>
     <dialog className="spotlight-dialog" ref={dialog} aria-labelledby="expanded-spotlight-name" onClick={event => { if (event.target === event.currentTarget) {
       const bounds = event.currentTarget.getBoundingClientRect();
