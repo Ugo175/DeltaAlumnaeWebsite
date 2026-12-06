@@ -453,3 +453,52 @@ html { scroll-padding-top: 160px; }
 .spotlight-recognition-detail img { display: block; width: min(100%, 560px); height: auto; margin-inline: auto; }
 @media (max-width: 600px) { .spotlight-dialog { padding-inline: 18px; } }
 @media (prefers-reduced-motion: reduce) { .soror-profile-button:hover { transform: none; } }
+
+/* Chapter legacy: an editorial timeline and softly arched portraits. */
+.legacy-page { background: #f8f5ee; }
+.legacy-section { max-width: 1080px; }
+.legacy-section-heading { max-width: 740px; margin: 0 auto 60px; text-align: center; }
+.legacy-section-heading > p:last-child { font-size: 20px; line-height: 1.7; color: #655b54; }
+.legacy-timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+.legacy-timeline::before { content: ""; position: absolute; width: 1px; left: 50%; top: 70px; bottom: 70px; background: linear-gradient(transparent, #b89a61 5%, #b89a61 95%, transparent); }
+.legacy-term { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 88px minmax(0,1fr); align-items: center; padding: 24px 0 48px; }
+.legacy-portrait { position: relative; width: 320px; max-width: 100%; height: 340px; overflow: hidden; border-radius: 160px 160px 8px 8px; background: radial-gradient(ellipse at 50% 60%, #e7dbc6, #eee7da 65%, #f0eade); box-shadow: inset 0 0 0 1px #b89a6133; transition: transform 260ms ease, box-shadow 260ms ease; }
+.legacy-portrait img { position: absolute; display: block; max-width: none; object-fit: contain; }
+.legacy-term > .legacy-portrait { justify-self: end; }
+.legacy-marker { justify-self: center; width: 13px; height: 13px; border-radius: 50%; background: #b08c4c; border: 3px solid #f8f5ee; box-shadow: 0 0 0 1px #b08c4c; z-index: 1; }
+.legacy-term-copy { padding-left: 24px; }
+.legacy-years { color: #86632d; font-size: 20px; letter-spacing: .06em; margin: 0 0 18px; }
+.legacy-term h3, .legacy-honoree h3 { font: 34px/1.25 Georgia, serif; color: var(--crimson); margin: 0; }
+.legacy-role { font-size: 19px; line-height: 1.65; margin: 16px 0 0; }
+.legacy-flourish { display: block; width: 64px; height: 1px; background: #b89a61; margin-top: 26px; }
+.legacy-term:nth-child(even) > .legacy-portrait { grid-column: 3; grid-row: 1; justify-self: start; }
+.legacy-term:nth-child(even) > .legacy-marker { grid-column: 2; grid-row: 1; }
+.legacy-term:nth-child(even) > .legacy-term-copy { grid-column: 1; grid-row: 1; text-align: right; padding: 0 24px 0 0; }
+.legacy-term:nth-child(even) .legacy-flourish { margin-left: auto; }
+.legacy-honorees { background: #efe8dc; padding: 80px 0 96px; border-top: 1px solid #b89a6140; }
+.legacy-honorees-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 56px 32px; }
+.legacy-honoree { margin: 0; text-align: center; }
+.legacy-honoree .legacy-portrait { margin-inline: auto; }
+.legacy-honoree figcaption { padding: 26px 8px 0; }
+.legacy-honoree h3 { font-size: 28px; }
+.legacy-charter { font-size: 17px; font-style: italic; color: #79633f; margin: 8px 0 0; }
+@media (hover:hover) {
+  .legacy-term:hover .legacy-portrait, .legacy-honoree:hover .legacy-portrait { box-shadow: inset 0 0 0 1px #c09a50aa, 0 0 16px #d4ae6240, 0 0 32px #d4ae6224, 0 16px 30px #49331912; }
+  .legacy-term:hover .legacy-marker { background: #d8b468; box-shadow: 0 0 0 1px #b08c4c, 0 0 0 5px #d4ae6224, 0 0 16px #cba04f88; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .legacy-term:hover .legacy-portrait, .legacy-honoree:hover .legacy-portrait { transform: translateY(-5px); }
+  .legacy-marker { transition: background-color 260ms ease, box-shadow 260ms ease; }
+}
+@media (prefers-reduced-motion:reduce) { .legacy-portrait { transition: none; } }
+@media (max-width: 800px) {
+  .legacy-term { grid-template-columns: 28px minmax(0,1fr); gap: 0 22px; padding: 16px 0 48px; }
+  .legacy-timeline::before { left: 13px; }
+  .legacy-term > .legacy-portrait, .legacy-term:nth-child(even) > .legacy-portrait { grid-column: 2; grid-row: 1; justify-self: center; }
+  .legacy-term > .legacy-marker, .legacy-term:nth-child(even) > .legacy-marker { grid-column: 1; grid-row: 1; }
+  .legacy-term > .legacy-term-copy, .legacy-term:nth-child(even) > .legacy-term-copy { grid-column: 2; grid-row: 2; padding: 26px 0 0; text-align: center; }
+  .legacy-flourish, .legacy-term:nth-child(even) .legacy-flourish { margin-inline: auto; }
+  .legacy-term h3 { font-size: 30px; }
+  .legacy-honorees-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) { .legacy-honorees-grid { grid-template-columns: 1fr; } .legacy-section-heading { margin-bottom: 36px; } .legacy-years { font-size: 18px; } }
