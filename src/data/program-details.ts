@@ -29,7 +29,7 @@ export const programDetails: ProgramDetail[] = [
     sections: [], updateNote: "Current chapter information for this program is being updated. Contact Monroe Alumnae for details about initiatives and opportunities to participate.",
   },
   {
-    slug: "political-awareness", title: "Political Awareness & Involvement", accent: "An informed, engaged community.",
+    slug: "political-awareness", title: "Social Action", accent: "An informed, engaged community.",
     introduction: "Nonpartisan voter education, registration, and community involvement.", photoGroup: "political",
     sections: [{ title: "Information. Education. Participation.", paragraphs: ["The chapter’s published mission in this area is to inform, educate, and register people to vote. Its work includes community partnerships, voter education, and outreach to first-time voters.", "Programming is nonpartisan and emphasizes an informed electorate and civic participation."] }],
   },
@@ -59,7 +59,7 @@ export const programDetailLinks = [
   { title: "Educational Development", href: chapterResources.educational },
   { title: "International Awareness & Involvement", href: chapterResources.international },
   { title: "Physical & Mental Health", href: chapterResources.health },
-  { title: "Political Awareness & Involvement", href: chapterResources.political },
+  { title: "Social Action", href: chapterResources.political },
   { title: "Arts & Letters", href: chapterResources.arts },
   { title: "Scholarship", href: chapterResources.scholarship },
   { title: "Delta DEARS", href: chapterResources.deltaDears },

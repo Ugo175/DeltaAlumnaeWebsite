@@ -1,5 +1,5 @@
 import { SiteLink } from "@/components/ui/SiteLink";
-import Image from "next/image";
+import { HeroSlideshow } from "./HeroSlideshow";
 
 import { hero } from "@/data/homepage";
 import { destinations } from "@/config/navigation";
@@ -12,6 +12,6 @@ export function Hero() {
       <p className="hero-intro">{hero.introduction}</p>
       <div className="hero-actions"><SiteLink className="button button-crimson" href={destinations.about}>Meet Monroe Alumnae</SiteLink><SiteLink className="hero-secondary" href={destinations.programs}>Explore our programs</SiteLink><SiteLink className="hero-secondary" href={destinations.national}>Our National Organization</SiteLink></div>
     </div>
-    <figure className="hero-photo"><div className="hero-photo-blend"><Image src={hero.image} alt={hero.imageAlt} width={hero.imageWidth} height={hero.imageHeight} sizes="100vw" priority /></div><figcaption className="hero-caption">Our chapter. Our community. Our commitment.</figcaption></figure>
+    <HeroSlideshow />
   </section>;
 }

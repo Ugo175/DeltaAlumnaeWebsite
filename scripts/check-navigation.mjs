@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 const base = new URL(process.argv[2] || "http://127.0.0.1:3000");
 const routes = [
-  "/", "/about-us", "/about-us/eboard", "/about-us/spotlights", "/programs", "/gallery", "/membership", "/contact",
+  "/", "/about-us", "/about-us/eboard", "/about-us/spotlights", "/about-us/past-presidents", "/programs", "/gallery", "/membership", "/contact",
   "/programs/economic-development", "/programs/educational-development",
   "/programs/international-awareness", "/programs/physical-mental-health",
   "/programs/political-awareness", "/programs/arts-letters",
