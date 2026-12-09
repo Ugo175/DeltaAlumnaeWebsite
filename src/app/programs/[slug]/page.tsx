@@ -1,3 +1,4 @@
+import { ScholarshipPage } from "@/components/programs/ScholarshipPage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { programDetails } from "@/data/program-details";
@@ -16,5 +17,6 @@ export default async function ProgramPage({ params }: Props) {
   const { slug } = await params;
   const detail = programDetails.find(item => item.slug === slug);
   if (!detail) notFound();
+  if (slug === "scholarship") return <ScholarshipPage />;
   return <ProgramDetailPage detail={detail} />;
 }
