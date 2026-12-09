@@ -23,7 +23,7 @@ const aliases = {
   "/sorors-only": "/membership/member-resources",
 };
 const allowedExternalHosts = new Set([
-  "pci.jotform.com", "www.deltasigmatheta.org", "www.dstsouthwes.org", "www.facebook.com", "www.instagram.com",
+  "form.jotform.com", "pci.jotform.com", "www.deltasigmatheta.org", "www.dstsouthwes.org", "www.facebook.com", "www.instagram.com",
 ]);
 const internalDestinations = new Set();
 for (const route of routes) {
