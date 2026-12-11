@@ -5,5 +5,5 @@ import { PresidentsMessage } from "@/components/home/PresidentsMessage";
 import { UpcomingEvents } from "@/components/home/UpcomingEvents";
 export default async function Home() {
   await connection();
-  return <><Hero /><PresidentsMessage /><UpcomingEvents initialToday={chapterToday()} /></>;
+  return <div className="homepage"><Hero /><PresidentsMessage /><UpcomingEvents initialToday={chapterToday()} /></div>;
 }

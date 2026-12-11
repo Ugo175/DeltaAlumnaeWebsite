@@ -829,3 +829,41 @@ html { scroll-padding-top: 160px; }
 .scholarship-photo-story figure { padding-bottom: 12px; }
 .scholarship-logo-seal { background: #faf8f3; overflow: hidden; outline: none; box-shadow: 0 8px 24px #3b17202b; }
 .scholarship-logo-seal img { width: 170%; height: 170%; max-width: none; flex-shrink: 0; object-fit: contain; }
+
+/* Homepage scroll color: gentle emphasis without fading readable copy. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .homepage .president-section {
+      animation: home-welcome-warmth linear both;
+      animation-timeline: view();
+    }
+    .homepage .hero-slideshow {
+      animation: home-photo-richness linear both;
+      animation-timeline: view();
+    }
+    .homepage .president-portrait > img {
+      animation: home-portrait-richness linear both;
+      animation-timeline: view();
+    }
+    .homepage .upcoming-events {
+      animation: home-event-warmth linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes home-welcome-warmth {
+  0%,100% { background-color: #faf6ef; }
+  35%,65% { background-color: #eee0c9; }
+}
+@keyframes home-photo-richness {
+  0%,100% { filter: saturate(.78); }
+  35%,65% { filter: saturate(1.08); }
+}
+@keyframes home-portrait-richness {
+  0%,100% { filter: saturate(.8); }
+  35%,65% { filter: saturate(1.06); }
+}
+@keyframes home-event-warmth {
+  0%,100% { background-color: #faf7f1; }
+  35%,65% { background-color: #f0e6d6; }
+}
